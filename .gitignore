@@ -1,0 +1,9 @@
+engine/
+*.zip
+*.bak
+tests/Main.gd
+tests/Godot/
+.godot/
+*.log
+*.uid
+Stream Clips/
