@@ -1,3 +1,7 @@
+# 0.3.0
+
+Client-only compatibility. Local pings, local health and RTVCoop teammate status. Removed shared telemetry, RPCs and consent-dependent outlines.
+
 # 0.2.0
 
 - Highlight the active wheel sector and show the selected icon in the center.

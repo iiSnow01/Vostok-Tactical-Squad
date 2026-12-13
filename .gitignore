@@ -7,3 +7,4 @@ tests/Godot/
 *.log
 *.uid
 Stream Clips/
+backup-vts-*/

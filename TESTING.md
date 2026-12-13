@@ -1,16 +1,9 @@
-# Testing
+# Tests for 0.3.0
 
-## Executed in isolation
+Passed two and four local Godot 4.6.3 processes with a host without VTS and simulated RTVCoop players. Tested roster, wheel selection, local marker placement, clearing and map reset. Logs include a Windows certificate-store warning unrelated to local ENet.
 
-Godot 4.6.3 headless, Windows, two and four separate localhost ENet processes with fake controller, map, health and puppets. Final runs returned zero on all peers. Checks cover four or two health values, invalid type and range rejection, simultaneous valid loot pings, immediate repeat suppression, all six wheel selections, center cancellation, host-only marker removal, map reset and disconnect cleanup. A Windows certificate-store read error appeared in logs. These tests use no TLS. No actual Road to Vostok multiplayer session or GPU rendering was tested.
+Run test.ps1 -Count 2 and test.ps1 -Count 4 from the root with the Godot Windows console and engine executables in engine/. The runner copies the mod to tests/ and uses port 32519.
 
-To reproduce, place the Godot 4.6.3 Windows console and engine executables in engine/ and run test.ps1 -Count 2 then test.ps1 -Count 4 from the root. Use a fresh PowerShell process for each. The runner copies the source into tests, redirects APPDATA there and uses port 32519. Check tests/peer*.log for script errors and require all exit codes zero. The fake API bypasses real mod loading.
+Separately ran installed RTVCoop 1.3.5 archive policy and compare functions against a simulated host with Gun Colors 0.4.3 and no VTS. The old archive triggered a refusal. The new archive produced only the Gun Colors warning.
 
-## Pending game checks
-
-1. Start with Metro, RTVCoop and VTS only. Host and join with two PCs, then four. Confirm matching names, stable colors, distance at 10 m, and no VTS HUD after leaving. Repeat with a different host.
-2. Ping together, try all six sectors, tap twice, cancel at center, hit sky, clear and wait for expiry. Confirm a single sound per accepted ping, sender ownership and no repeated burst. Check ordinary movement and menus.
-3. Down, revive, kill and respawn a client. Compare health against the local interface. Disconnect and reconnect while marked. Check removal within one roster refresh after peer removal.
-4. Cross maps with a wheel open. Check clean state, renewed telemetry and no previous outlines. Verify default off, one-sided refusal, mutual private confirmation and revocation behind a wall.
-5. Test 1280×720, 1920×1080 and ultrawide. Rotate and zoom, verify compass and arrows. Repeat with MCM and other mods one at a time. Check overlays and bindings.
-6. Compare 15 minutes idle and moving with VTS disabled and enabled. Record frame times, memory, traffic and RPC errors. Repeat with outlines, simultaneous pings and reconnects. Investigate sustained growth, desync or lost input before release.
+Pending live Steam check: join a friend without VTS, enter the same map, confirm names and radar, place a ping and verify only you see it. Repeat on reconnect and map change.

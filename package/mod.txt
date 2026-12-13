@@ -1,12 +1,12 @@
 [mod]
 name="Vostok Tactical Squad"
 id="vostok-tactical-squad"
-version="0.2.0"
+version="0.3.0"
 priority=20
 
 [rtvcoop]
-side="everyone"
-strict="exact"
+side="client"
+strict="none"
 
 [autoload]
 VostokTacticalSquad="res://mods/VTS/Main.gd"
